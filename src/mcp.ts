@@ -168,7 +168,7 @@ const TOOLS: Tool[] = [
   {
     name: 'run_citation_check',
     description:
-      'Probe the configured AI engines (Gemini free-tier by default; Perplexity/OpenAI/Anthropic when their keys are set) with every CITATION_QUERIES query right now and record who cites the site. Returns {checked, cited, errors, engines} — or a `skipped` reason when queries/keys are not configured. Costs API quota on each call.',
+      'Probe the configured AI engines (Gemini free-tier by default; Perplexity/OpenAI when their keys are set) with every CITATION_QUERIES query right now and record who cites the site. Returns {checked, cited, errors, engines} — or a `skipped` reason when queries/keys are not configured. Costs API quota on each call.',
     inputSchema: { type: 'object', properties: {} },
     handler: (env) => runCitationCheck(env),
   },

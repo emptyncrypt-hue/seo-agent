@@ -98,7 +98,6 @@
   //                               grounding (free tier — the default engine)
   //   PERPLEXITY_API_KEY        — optional; citation probes via Perplexity Sonar
   //   OPENAI_API_KEY            — optional; citation probes via Responses web_search
-  //   ANTHROPIC_API_KEY         — optional; citation probes via Claude web_search
   // Model overrides (vars, optional): CITATION_GEMINI_MODEL,
-  // CITATION_PERPLEXITY_MODEL, CITATION_OPENAI_MODEL, CITATION_ANTHROPIC_MODEL.
+  // CITATION_PERPLEXITY_MODEL, CITATION_OPENAI_MODEL.
 }
