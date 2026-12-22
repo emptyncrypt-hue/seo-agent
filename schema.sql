@@ -161,7 +161,7 @@ CREATE INDEX IF NOT EXISTS idx_aeo_weekly_week ON aeo_weekly (week_start);
 CREATE TABLE IF NOT EXISTS citations (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   checked_at TEXT NOT NULL,
-  engine TEXT NOT NULL,            -- gemini | perplexity | openai | anthropic
+  engine TEXT NOT NULL,            -- engine name; historical probes are retained
   query TEXT NOT NULL,
   cited INTEGER NOT NULL,          -- 1 = the site appeared in the answer's sources
   rank INTEGER,                    -- 1-based position of the first matching source

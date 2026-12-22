@@ -368,7 +368,7 @@ The outcome metric: do the engines **cite you** for the queries you care about?
   requests require a **billing-linked** Google project (Tier 1; a fresh unbilled
   key gets instant 429s). At weekly probe volume the cost is ≈$0 within the
   monthly grounded allowance. Alternatives: `PERPLEXITY_API_KEY`,
-  `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` (~$1–2/month each at this volume, no
+  `OPENAI_API_KEY` (~$1–2/month each at this volume, no
   billing-tier dance).
 - **Cadence:** probes ride the daily cron once a week (`CITATION_CRON_DAY`,
   default Monday UTC; idempotent per day), or on demand via
@@ -617,7 +617,10 @@ default or is optional. See `wrangler.example.jsonc` for the annotated template.
 | `CITATION_QUERIES` (var) | | Queries for the citation probes (JSON array or `\|`-separated); empty = probes off |
 | `CITATION_CRON_DAY` (var) | | UTC weekday (0–6) the weekly probes run on; default `1` (Monday) |
 | `GEMINI_API_KEY` (secret) | | Citation probes via Gemini Google-Search grounding — the free-tier default engine |
-| `PERPLEXITY_API_KEY` / `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` (secrets) | | Optional additional citation engines (each ~$1–2/mo at weekly cadence) |
+| `PERPLEXITY_API_KEY` / `OPENAI_API_KEY` (secrets) | | Optional additional citation engines (each ~$1–2/mo at weekly cadence) |
+
+Anthropic citation probes have been removed. Delete any previously configured
+`ANTHROPIC_API_KEY` from the Worker secret store separately.
 
 ## Safety model
 

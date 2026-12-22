@@ -8,7 +8,7 @@
  * CHEAPEST-FIRST: the default engine is Gemini's Google-Search grounding —
  * grounded requests need a billing-linked Google project (Tier 1; unbilled
  * keys 429 instantly as of mid-2026), but at weekly probe volume the cost is
- * ≈$0 within the monthly grounded allowance. Perplexity / OpenAI / Anthropic
+ * ≈$0 within the monthly grounded allowance. Perplexity / OpenAI
  * activate when their keys are set — a few dollars a month combined. API answers are a PROXY for the consumer UIs (different retrieval
  * stacks), but gained/lost deltas over time are the actionable signal.
  *
@@ -28,11 +28,9 @@ type CitEnv = Env & {
   GEMINI_API_KEY?: string;
   PERPLEXITY_API_KEY?: string;
   OPENAI_API_KEY?: string;
-  ANTHROPIC_API_KEY?: string;
   CITATION_GEMINI_MODEL?: string;
   CITATION_PERPLEXITY_MODEL?: string;
   CITATION_OPENAI_MODEL?: string;
-  CITATION_ANTHROPIC_MODEL?: string;
 };
 
 const PROBE_TIMEOUT_MS = 45_000;
@@ -107,19 +105,6 @@ export function extractOpenAI(data: any): CitationSource[] {
   return dedupe(out);
 }
 
-export function extractAnthropic(data: any): CitationSource[] {
-  const out: CitationSource[] = [];
-  for (const block of data?.content || []) {
-    for (const cit of block?.citations || []) {
-      if (cit?.url) out.push({ url: cit.url, title: cit.title });
-    }
-    if (block?.type === 'web_search_tool_result' && Array.isArray(block.content)) {
-      for (const r of block.content) if (r?.url) out.push({ url: r.url, title: r.title });
-    }
-  }
-  return dedupe(out);
-}
-
 function dedupe(sources: CitationSource[]): CitationSource[] {
   const seen = new Set<string>();
   return sources.filter((s) => s.url && !seen.has(s.url) && (seen.add(s.url), true));
@@ -183,23 +168,6 @@ const ENGINES: EngineDef[] = [
         { model: env.CITATION_OPENAI_MODEL || 'gpt-5-mini', input: query, tools: [{ type: 'web_search' }] }
       );
       return extractOpenAI(data);
-    },
-  },
-  {
-    name: 'anthropic',
-    enabled: (env) => !!env.ANTHROPIC_API_KEY,
-    call: async (env, query) => {
-      const data = await post(
-        'https://api.anthropic.com/v1/messages',
-        { 'x-api-key': env.ANTHROPIC_API_KEY!, 'anthropic-version': '2023-06-01' },
-        {
-          model: env.CITATION_ANTHROPIC_MODEL || 'claude-sonnet-5',
-          max_tokens: 1024,
-          messages: [{ role: 'user', content: query }],
-          tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 3 }],
-        }
-      );
-      return extractAnthropic(data);
     },
   },
 ];

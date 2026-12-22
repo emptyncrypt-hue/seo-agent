@@ -1,5 +1,15 @@
 import { describe, it, expect } from 'vitest';
-import { parseQueries, matchSite, clampCronDay } from '../src/citations';
+import { parseQueries, matchSite, clampCronDay, citationConfig, runCitationProbes } from '../src/citations';
+
+describe('citation engines', () => {
+  it('ignores a legacy Anthropic key without disabling supported engines', async () => {
+    const env = { CITATION_QUERIES: 'example', ANTHROPIC_API_KEY: 'legacy' } as Env;
+    expect(citationConfig(env).engines).toEqual([]);
+    expect(await runCitationProbes(env)).toMatchObject({ checked: 0, engines: [], skipped: expect.stringContaining('no engine API key') });
+    expect(citationConfig({ ...env, GEMINI_API_KEY: 'test', OPENAI_API_KEY: 'test', PERPLEXITY_API_KEY: 'test' } as Env).engines)
+      .toEqual(['gemini', 'perplexity', 'openai']);
+  });
+});
 
 describe('parseQueries', () => {
   it('parses a JSON array', () => {
